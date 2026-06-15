@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Изучаем алфавиты: корейский, хирагана, катакана</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, 'Segoe UI', 'Noto Sans CJK KR', 'Noto Sans CJK JP', 'Roboto', sans-serif;
+      background: linear-gradient(145deg, #f7f9fc 0%, #edf2f7 100%);
+      min-height: 100vh;
+      padding: 1.5rem;
+    }
+
+    .app-container {
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(2px);
+      border-radius: 2rem;
+      box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.3);
+      overflow: hidden;
+      padding: 1.5rem 1.8rem 2rem;
+    }
+
+    h1 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #1e2b3c, #2c5368);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      text-align: center;
+      margin-bottom: 0.3rem;
+    }
+
+    .sub {
+      text-align: center;
+      color: #4a627a;
+      margin-bottom: 1.5rem;
+      font-size: 0.9rem;
+    }
+
+    .lang-switch {
+      display: flex;
+      gap: 0.6rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
+
+    .lang-btn {
+      background: #e2e8f0;
+      border: none;
+      padding: 0.6rem 1.2rem;
+      border-radius: 60px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+      color: #1e2b3c;
+    }
+
+    .lang-btn.active {
+      background: #2c5368;
+      color: white;
+      box-shadow: 0 8px 18px -8px rgba(44, 83, 104, 0.5);
+    }
+
+    .mode-tabs {
+      display: flex;
+      gap: 0.5rem;
+      background: #eef2f6;
+      padding: 0.3rem;
+      border-radius: 50px;
+      margin-bottom: 1.8rem;
+    }
+
+    .mode-btn {
+      flex: 1;
+      text-align: center;
+      background: transparent;
+      border: none;
+      padding: 0.6rem 0;
+      font-weight: 600;
+      border-radius: 40px;
+      cursor: pointer;
+      transition: 0.2s;
+      color: #334e68;
+    }
+
+    .mode-btn.active {
+      background: white;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      color: #1e4663;
+    }
+
+    .flashcard {
+      background: white;
+      border-radius: 2rem;
+      padding: 2rem 1rem;
+      text-align: center;
+      box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.15);
+      margin-bottom: 1.5rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .symbol {
+      font-size: 5.5rem;
+      font-weight: 700;
+      margin: 0.5rem 0;
+    }
+
+    .reading {
+      font-size: 1.7rem;
+      font-weight: 600;
+      color: #1f5e3c;
+      margin: 0.5rem 0;
+    }
+
+    .example {
+      font-size: 1rem;
+      color: #4b6b8f;
+      background: #f1f5f9;
+      display: inline-block;
+      padding: 0.4rem 1rem;
+      border-radius: 40px;
+    }
+
+    .card-hint {
+      font-size: 0.7rem;
+      color: #8ba0bc;
+      margin-top: 1rem;
+    }
+
+    .nav-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+
+    .nav-btn {
+      background: #eef2f6;
+      border: none;
+      padding: 0.5rem 1.2rem;
+      border-radius: 40px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .table-container {
+      background: white;
+      border-radius: 1.5rem;
+      padding: 1rem;
+      overflow-x: auto;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    .alphabet-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    .alphabet-table th,
+    .alphabet-table td {
+      border: 1px solid #e2e8f0;
+      padding: 0.8rem 0.5rem;
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    .alphabet-table th {
+      background: #2c5368;
+      color: white;
+      font-weight: 600;
+    }
+
+    .alphabet-table td:first-child {
+      font-weight: 700;
+      font-size: 1.3rem;
+      background: #f8fafc;
+    }
+
+    .quiz-area {
+      background: white;
+      border-radius: 1.8rem;
+      padding: 1.2rem;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    .quiz-question {
+      text-align: center;
+      font-size: 3.8rem;
+      font-weight: bold;
+      background: #f8fafc;
+      padding: 1.2rem;
+      border-radius: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 0.8rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .quiz-opt {
+      background: #f1f5f9;
+      border: 2px solid #e2e8f0;
+      padding: 0.7rem;
+      border-radius: 60px;
+      font-weight: 500;
+      cursor: pointer;
+      text-align: center;
+      transition: 0.1s;
+    }
+
+    .quiz-opt:hover {
+      background: #e6edf4;
+      transform: scale(0.98);
+    }
+
+    .quiz-feedback {
+      text-align: center;
+      font-weight: 600;
+      min-height: 2.5rem;
+    }
+
+    .quiz-score {
+      text-align: center;
+      background: #eef2ff;
+      border-radius: 40px;
+      padding: 0.5rem;
+      font-weight: 600;
+      color: #2c5368;
+    }
+
+    .reset-quiz {
+      background: none;
+      border: 1px solid #cbd5e1;
+      padding: 0.3rem 0.8rem;
+      border-radius: 30px;
+      margin-left: 0.5rem;
+      cursor: pointer;
+    }
+
+    footer {
+      margin-top: 1.8rem;
+      font-size: 0.7rem;
+      text-align: center;
+      color: #7d8faa;
+    }
+
+    @media (max-width: 600px) {
+      .app-container {
+        padding: 1rem;
+      }
+      .symbol {
+        font-size: 4rem;
+      }
+      .quiz-question {
+        font-size: 2.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="app-container" id="app">
+  <h1>📖 Изучаем алфавиты</h1>
+  <div class="sub">🇰🇷 한글 · 🇯🇵 ひらがな · 🇯🇵 カタカナ</div>
+
+  <div class="lang-switch">
+    <button class="lang-btn" data-lang="korean">🇰🇷 Корейский</button>
+    <button class="lang-btn" data-lang="hiragana">🇯🇵 Хирагана</button>
+    <button class="lang-btn" data-lang="katakana">🇯🇵 Катакана</button>
+  </div>
+
+  <div class="mode-tabs">
+    <button class="mode-btn" data-mode="cards">📇 Карточки</button>
+    <button class="mode-btn" data-mode="table">📊 Таблица</button>
+    <button class="mode-btn" data-mode="quiz">✍️ Тест</button>
+  </div>
+
+  <div id="cardsPanel">
+    <div class="flashcard" id="flashcard">
+      <div class="symbol" id="cardSymbol">?</div>
+      <div class="reading" id="cardReading">—</div>
+      <div class="example" id="cardExample">нажми для подсказки</div>
+      <div class="card-hint">✨ клик по карточке — показать/скрыть</div>
+    </div>
+    <div class="nav-buttons">
+      <button class="nav-btn" id="prevCard">◀ Назад</button>
+      <button class="nav-btn shuffle-btn" id="shuffleCards">🔄 Перемешать</button>
+      <button class="nav-btn" id="nextCard">Вперёд ▶</button>
+    </div>
+  </div>
+
+  <div id="tablePanel" style="display: none;">
+    <div class="table-container">
+      <table class="alphabet-table" id="alphabetTable">
+        <thead>
+          <tr><th>Символ</th><th>Чтение</th><th>Пример</th></tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div id="quizPanel" style="display: none;">
+    <div class="quiz-area">
+      <div class="quiz-question" id="quizSymbol">?</div>
+      <div class="quiz-options" id="quizOptions"></div>
+      <div class="quiz-feedback" id="quizFeedback"></div>
+      <div class="quiz-score" id="quizScore">Правильно: 0 / <span id="totalQuizCount">0</span>
+        <button class="reset-quiz" id="resetQuizBtn">⟳ заново</button>
+      </div>
+    </div>
+  </div>
+  <footer>💡 Карточки: клик по карточке скрывает/показывает чтение | Таблица: все буквы сразу</footer>
+</div>
+
+<script>
+  // ===================== ДАННЫЕ АЛФАВИТОВ =====================
+  const koreanAlphabet = [
+    { symbol: "ㄱ", reading: "g/k", example: "가구 (кагу) – мебель" },
+    { symbol: "ㄴ", reading: "n", example: "나무 (наму) – дерево" },
+    { symbol: "ㄷ", reading: "d/t", example: "다리 (тари) – мост" },
+    { symbol: "ㄹ", reading: "r/l", example: "라디오 (радио) – радио" },
+    { symbol: "ㅁ", reading: "m", example: "마음 (маым) – сердце" },
+    { symbol: "ㅂ", reading: "b/p", example: "바나나 (панана) – банан" },
+    { symbol: "ㅅ", reading: "s", example: "사람 (сарам) – человек" },
+    { symbol: "ㅇ", reading: "-/ng", example: "이름 (ирым) – имя" },
+    { symbol: "ㅈ", reading: "j/ch", example: "자동차 (чадончха) – машина" },
+    { symbol: "ㅊ", reading: "ch", example: "친구 (чхингу) – друг" },
+    { symbol: "ㅋ", reading: "k", example: "키 (кхи) – рост" },
+    { symbol: "ㅌ", reading: "t", example: "토마토 (тхоматхо) – помидор" },
+    { symbol: "ㅍ", reading: "p", example: "피아노 (пхиано) – пианино" },
+    { symbol: "ㅎ", reading: "h", example: "하늘 (хануль) – небо" },
+    { symbol: "ㅏ", reading: "a", example: "아이 (аи) – ребёнок" },
+    { symbol: "ㅓ", reading: "eo", example: "어머니 (омони) – мать" },
+    { symbol: "ㅗ", reading: "o", example: "오리 (ори) – утка" },
+    { symbol: "ㅜ", reading: "u", example: "우유 (ую) – молоко" },
+    { symbol: "ㅡ", reading: "eu", example: "은행 (ынхэн) – банк" },
+    { symbol: "ㅣ", reading: "i", example: "이 (и) – зуб" }
+  ];
+
+  const hiraganaAlphabet = [
+    { symbol: "あ", reading: "a", example: "あお (ао) – синий" },
+    { symbol: "い", reading: "i", example: "いぬ (ину) – собака" },
+    { symbol: "う", reading: "u", example: "うみ (уми) – море" },
+    { symbol: "え", reading: "e", example: "えき (эки) – станция" },
+    { symbol: "お", reading: "o", example: "おちゃ (отя) – чай" },
+    { symbol: "か", reading: "ka", example: "かさ (каса) – зонт" },
+    { symbol: "き", reading: "ki", example: "きのう (кино:) – вчера" },
+    { symbol: "く", reading: "ku", example: "くも (кумо) – облако" },
+    { symbol: "け", reading: "ke", example: "けいたい (кэйтай) – телефон" },
+    { symbol: "こ", reading: "ko", example: "ことば (котоба) – слово" },
+    { symbol: "さ", reading: "sa", example: "さかな (сакана) – рыба" },
+    { symbol: "し", reading: "shi", example: "しろ (сиро) – белый" },
+    { symbol: "す", reading: "su", example: "すし (суси) – суши" },
+    { symbol: "せ", reading: "se", example: "せんせい (сэнсэй) – учитель" },
+    { symbol: "そ", reading: "so", example: "そら (сора) – небо" },
+    { symbol: "た", reading: "ta", example: "たべもの (табэмоно) – еда" },
+    { symbol: "ち", reading: "chi", example: "ちかてつ (тикатэцу) – метро" },
+    { symbol: "つ", reading: "tsu", example: "つき (цуки) – луна" },
+    { symbol: "て", reading: "te", example: "てがみ (тэгами) – письмо" },
+    { symbol: "と", reading: "to", example: "とり (тори) – птица" }
+  ];
+
+  const katakanaAlphabet = [
+    { symbol: "ア", reading: "a", example: "アメリカ (америка) – Америка" },
+    { symbol: "イ", reading: "i", example: "イタリア (итариа) – Италия" },
+    { symbol: "ウ", reading: "u", example: "ウサギ (усаги) – кролик" },
+    { symbol: "エ", reading: "e", example: "エンジン (эндзин) – двигатель" },
+    { symbol: "オ", reading: "o", example: "オレンジ (орэндзи) – апельсин" },
+    { symbol: "カ", reading: "ka", example: "カメラ (камэра) – камера" },
+    { symbol: "キ", reading: "ki", example: "キッス (киссу) – поцелуй" },
+    { symbol: "ク", reading: "ku", example: "クマ (кума) – медведь" },
+    { symbol: "ケ", reading: "ke", example: "ケーキ (кэ:ки) – торт" },
+    { symbol: "コ", reading: "ko", example: "コーヒー (ко:хи:) – кофе" },
+    { symbol: "サ", reading: "sa", example: "サッカー (сакка:) – футбол" },
+    { symbol: "シ", reading: "shi", example: "シャワー (сява:) – душ" },
+    { symbol: "ス", reading: "su", example: "スキー (суки:) – лыжи" },
+    { symbol: "セ", reading: "se", example: "セーター (сэ:та:) – свитер" },
+    { symbol: "ソ", reading: "so", example: "ソファ (софа) – диван" },
+    { symbol: "タ", reading: "ta", example: "タクシー (такуси:) – такси" },
+    { symbol: "チ", reading: "chi", example: "チーズ (ти:дзу) – сыр" },
+    { symbol: "ツ", reading: "tsu", example: "ツアー (цуа:) – тур" },
+    { symbol: "テ", reading: "te", example: "テレビ (тэрэби) – телевизор" },
+    { symbol: "ト", reading: "to", example: "トマト (томато) – помидор" }
+  ];
+
+  // ===================== СОСТОЯНИЕ =====================
+  let currentLang = "korean";
+  let currentMode = "cards";
+  let currentCardIndex = 0;
+  let currentAlphabetData = [...koreanAlphabet];
+  let showDetails = true;
+
+  let quizQuestions = [];
+  let currentQuizIndex = 0;
+  let quizScore = 0;
+  let quizAnswered = false;
+
+  // DOM элементы
+  const cardsPanel = document.getElementById('cardsPanel');
+  const tablePanel = document.getElementById('tablePanel');
+  const quizPanel = document.getElementById('quizPanel');
+  const cardSymbolSpan = document.getElementById('cardSymbol');
+  const cardReadingSpan = document.getElementById('cardReading');
+  const cardExampleSpan = document.getElementById('cardExample');
+  const flashcardDiv = document.getElementById('flashcard');
+  const quizOptionsDiv = document.getElementById('quizOptions');
+  const quizSymbolSpan = document.getElementById('quizSymbol');
+  const quizFeedbackSpan = document.getElementById('quizFeedback');
+  const totalQuizCountSpan = document.getElementById('totalQuizCount');
+
+  // ===================== ФУНКЦИИ =====================
+  function getCurrentDataset() {
+    if (currentLang === 'korean') return [...koreanAlphabet];
+    if (currentLang === 'hiragana') return [...hiraganaAlphabet];
+    return [...katakanaAlphabet];
+  }
+
+  function setLanguage(lang) {
+    currentLang = lang;
+    if (lang === 'korean') currentAlphabetData = [...koreanAlphabet];
+    else if (lang === 'hiragana') currentAlphabetData = [...hiraganaAlphabet];
+    else currentAlphabetData = [...katakanaAlphabet];
+    
+    currentCardIndex = 0;
+    updateCardDisplay();
+    renderTable();
+    rebuildQuiz();
+    if (currentMode === 'cards') updateCardDisplay();
+    else if (currentMode === 'table') renderTable();
+    else if (currentMode === 'quiz') updateQuizDisplay();
+  }
+
+  function updateCardDisplay() {
+    if (!currentAlphabetData.length) return;
+    const item = currentAlphabetData[currentCardIndex];
+    cardSymbolSpan.textContent = item.symbol;
+    cardReadingSpan.textContent = item.reading;
+    cardExampleSpan.textContent = item.example;
+    resetCardVisibility();
+  }
+
+  function resetCardVisibility() {
+    showDetails = true;
+    cardReadingSpan.style.display = "block";
+    cardExampleSpan.style.display = "inline-block";
+    const item = currentAlphabetData[currentCardIndex];
+    if (item) {
+      cardReadingSpan.textContent = item.reading;
+      cardExampleSpan.textContent = item.example;
+    }
+  }
+
+  function toggleCardDetails() {
+    showDetails = !showDetails;
+    const item = currentAlphabetData[currentCardIndex];
+    if (showDetails) {
+      cardReadingSpan.style.display = "block";
+      cardExampleSpan.style.display = "inline-block";
+      cardReadingSpan.textContent = item.reading;
+      cardExampleSpan.textContent = item.example;
+    } else {
+      cardReadingSpan.style.display = "none";
+      cardExampleSpan.style.display = "none";
+    }
+  }
+
+  function nextCard() {
+    if (currentAlphabetData.length === 0) return;
+    currentCardIndex = (currentCardIndex + 1) % currentAlphabetData.length;
+    resetCardVisibility();
+    updateCardDisplay();
+  }
+
+  function prevCard() {
+    if (currentAlphabetData.length === 0) return;
+    currentCardIndex = (currentCardIndex - 1 + currentAlphabetData.length) % currentAlphabetData.length;
+    resetCardVisibility();
+    updateCardDisplay();
+  }
+
+  function shuffleCards() {
+    for (let i = currentAlphabetData.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [currentAlphabetData[i], currentAlphabetData[j]] = [currentAlphabetData[j], currentAlphabetData[i]];
+    }
+    currentCardIndex = 0;
+    resetCardVisibility();
+    updateCardDisplay();
+  }
+
+  function renderTable() {
+    const tbody = document.getElementById('tableBody');
+    const data = currentLang === 'korean' ? koreanAlphabet : 
+                  (currentLang === 'hiragana' ? hiraganaAlphabet : katakanaAlphabet);
+    tbody.innerHTML = '';
+    data.forEach(item => {
+      const row = tbody.insertRow();
+      row.insertCell(0).textContent = item.symbol;
+      row.insertCell(1).textContent = item.reading;
+      row.insertCell(2).textContent = item.example;
+    });
+  }
+
+  function rebuildQuiz() {
+    const sourceData = currentLang === 'korean' ? koreanAlphabet :
+                       (currentLang === 'hiragana' ? hiraganaAlphabet : katakanaAlphabet);
+    
+    quizQuestions = [];
+    for (let i = 0; i < sourceData.length; i++) {
+      const correctItem = sourceData[i];
+      const otherReadings = sourceData.filter((_, idx) => idx !== i).map(item => item.reading);
+      const uniqueOthers = [...new Map(otherReadings.map(r => [r, r])).values()];
+      let distractors = uniqueOthers.slice(0, 3);
+      while (distractors.length < 3 && distractors.length < sourceData.length - 1) {
+        distractors.push(uniqueOthers[Math.floor(Math.random() * uniqueOthers.length)] || "?");
+      }
+      const allOptions = [correctItem.reading, ...distractors];
+      for (let k = allOptions.length - 1; k > 0; k--) {
+        const rand = Math.floor(Math.random() * (k + 1));
+        [allOptions[k], allOptions[rand]] = [allOptions[rand], allOptions[k]];
+      }
+      quizQuestions.push({
+        symbol: correctItem.symbol,
+        correctReading: correctItem.reading,
+        options: allOptions
+      });
+    }
+    
+    for (let i = quizQuestions.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [quizQuestions[i], quizQuestions[j]] = [quizQuestions[j], quizQuestions[i]];
+    }
+    
+    currentQuizIndex = 0;
+    quizScore = 0;
+    quizAnswered = false;
+    updateQuizDisplay();
+    updateQuizScoreUI();
+  }
+
+  function updateQuizDisplay() {
+    if (!quizQuestions.length || currentQuizIndex >= quizQuestions.length) {
+      if (quizQuestions.length) currentQuizIndex = 0;
+      else return;
+    }
+    const q = quizQuestions[currentQuizIndex];
+    quizSymbolSpan.textContent = q.symbol;
+    quizOptionsDiv.innerHTML = '';
+    q.options.forEach(opt => {
+      const btn = document.createElement('div');
+      btn.classList.add('quiz-opt');
+      btn.textContent = opt;
+      btn.addEventListener('click', () => handleQuizAnswer(opt, btn));
+      quizOptionsDiv.appendChild(btn);
+    });
+    quizFeedbackSpan.textContent = '';
+    quizAnswered = false;
+  }
+
+  function handleQuizAnswer(selected, btnElement) {
+    if (quizAnswered) return;
+    const currentQ = quizQuestions[currentQuizIndex];
+    if (selected === currentQ.correctReading) {
+      quizScore++;
+      quizFeedbackSpan.innerHTML = '✅ Верно!';
+      quizFeedbackSpan.style.color = '#15803d';
+      btnElement.style.background = '#bbf7d0';
+    } else {
+      quizFeedbackSpan.innerHTML = `❌ Ошибка. Правильно: ${currentQ.correctReading}`;
+      quizFeedbackSpan.style.color = '#b91c1c';
+      btnElement.style.background = '#fee2e2';
+      document.querySelectorAll('.quiz-opt').forEach(opt => {
+        if (opt.textContent === currentQ.correctReading) {
+          opt.style.background = '#bbf7d0';
+        }
+      });
+    }
+    quizAnswered = true;
+    updateQuizScoreUI();
+    setTimeout(() => {
+      if (currentQuizIndex + 1 < quizQuestions.length) {
+        currentQuizIndex++;
+        updateQuizDisplay();
+      } else {
+        quizFeedbackSpan.innerHTML = '🎉 Тест завершён! Нажмите "заново" для повторения.';
+      }
+      updateQuizScoreUI();
+    }, 1000);
+  }
+
+  function updateQuizScoreUI() {
+    const total = quizQuestions.length;
+    totalQuizCountSpan.textContent = total;
+    const scoreText = `Правильно: ${quizScore} / ${total}`;
+    const quizScoreDiv = document.getElementById('quizScore');
+    quizScoreDiv.innerHTML = `${scoreText} <button class="reset-quiz" id="resetQuizBtn">⟳ заново</button>`;
+    const newResetBtn = document.getElementById('resetQuizBtn');
+    if (newResetBtn) {
+      newResetBtn.addEventListener('click', () => rebuildQuiz());
+    }
+  }
+
+  function setMode(mode) {
+    currentMode = mode;
+    cardsPanel.style.display = mode === 'cards' ? 'block' : 'none';
+    tablePanel.style.display = mode === 'table' ? 'block' : 'none';
+    quizPanel.style.display = mode === 'quiz' ? 'block' : 'none';
+    
+    if (mode === 'cards') {
+      updateCardDisplay();
+    } else if (mode === 'table') {
+      renderTable();
+    } else if (mode === 'quiz') {
+      updateQuizDisplay();
+      updateQuizScoreUI();
+    }
+  }
+
+  // ===================== ИНИЦИАЛИЗАЦИЯ =====================
+  function bindEvents() {
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const lang = btn.getAttribute('data-lang');
+        setLanguage(lang);
+        document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+
+    document.querySelectorAll('.mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const mode = btn.getAttribute('data-mode');
+        setMode(mode);
+        document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+
+    document.getElementById('prevCard').addEventListener('click', prevCard);
+    document.getElementById('nextCard').addEventListener('click', nextCard);
+    document.getElementById('shuffleCards').addEventListener('click', shuffleCards);
+    flashcardDiv.addEventListener('click', toggleCardDetails);
+  }
+
+  function init() {
+    document.querySelector('.lang-btn[data-lang="korean"]').classList.add('active');
+    document.querySelector('.mode-btn[data-mode="cards"]').classList.add('active');
+    setLanguage('korean');
+    bindEvents();
+    setMode('cards');
+    rebuildQuiz();
+  }
+
+  init();
+</script>
+</body>
+</html>
