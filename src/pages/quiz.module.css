@@ -1,0 +1,232 @@
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.title {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.langSwitch {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.langBtn {
+  padding: 0.6rem 1.2rem;
+  border-radius: 20px;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  background: var(--ifm-background-surface-color);
+  color: var(--ifm-font-color-base);
+  cursor: pointer;
+  transition: all 0.2s;
+  font-weight: 600;
+}
+
+.activeLang {
+  background: var(--ifm-color-primary);
+  color: white;
+  border-color: var(--ifm-color-primary);
+}
+
+.modeTabs {
+  display: flex;
+  background: var(--ifm-color-emphasis-100);
+  border-radius: 30px;
+  padding: 0.3rem;
+  margin-bottom: 2rem;
+}
+
+.modeBtn {
+  flex: 1;
+  background: transparent;
+  border: none;
+  padding: 0.6rem;
+  border-radius: 25px;
+  cursor: pointer;
+  color: var(--ifm-font-color-base);
+  font-weight: 600;
+}
+
+.activeMode {
+  background: var(--ifm-background-surface-color);
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  font-weight: bold;
+}
+
+.cardsContainer {
+  text-align: center;
+}
+
+.flashcard {
+  background: var(--ifm-background-surface-color);
+  border-radius: 20px;
+  padding: 3rem 1rem;
+  box-shadow: 0 10px 20px var(--ifm-color-emphasis-200);
+  margin-bottom: 1.5rem;
+  cursor: pointer;
+  user-select: none;
+  position: relative;
+}
+
+.symbol {
+  font-size: 6rem;
+  font-weight: bold;
+  margin-bottom: 1rem;
+  color: var(--ifm-font-color-base);
+}
+
+.reading {
+  font-size: 2rem;
+  color: var(--ifm-color-primary);
+  margin-bottom: 0.5rem;
+  transition: opacity 0.2s;
+  font-weight: bold;
+}
+
+.example {
+  font-size: 1.2rem;
+  color: var(--ifm-color-emphasis-600);
+  transition: opacity 0.2s;
+}
+
+.soundBtn {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: var(--ifm-color-emphasis-100);
+  border: none;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  font-size: 1.2rem;
+}
+
+.progress {
+  color: var(--ifm-color-emphasis-600);
+  margin-bottom: 1rem;
+}
+
+.navButtons {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.navBtn {
+  padding: 0.6rem 1.2rem;
+  border-radius: 20px;
+  border: none;
+  background: var(--ifm-color-emphasis-200);
+  color: var(--ifm-font-color-base);
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.tableContainer {
+  overflow-x: auto;
+}
+
+.filterInput {
+  width: 100%;
+  padding: 0.8rem;
+  margin-bottom: 1rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 8px;
+  background: var(--ifm-background-surface-color);
+  color: var(--ifm-font-color-base);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th, .table td {
+  padding: 1rem;
+  border: 1px solid var(--ifm-color-emphasis-200);
+  text-align: center;
+}
+
+.table th {
+  background: var(--ifm-color-emphasis-100);
+}
+
+.quizContainer {
+  text-align: center;
+}
+
+.quizQuestion {
+  font-size: 5rem;
+  font-weight: bold;
+  margin-bottom: 2rem;
+  background: var(--ifm-color-emphasis-100);
+  border-radius: 20px;
+  padding: 2rem;
+}
+
+.quizOptions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.quizOpt {
+  padding: 1rem;
+  font-size: 1.2rem;
+  border-radius: 15px;
+  border: 2px solid var(--ifm-color-emphasis-200);
+  background: var(--ifm-background-surface-color);
+  color: var(--ifm-font-color-base);
+  cursor: pointer;
+  transition: all 0.2s;
+  font-weight: bold;
+}
+
+.quizOpt:hover:not(:disabled) {
+  border-color: var(--ifm-color-primary);
+}
+
+.correct {
+  background: #dcfce7 !important;
+  border-color: #22c55e !important;
+  color: #166534 !important;
+}
+
+.wrongOpt {
+  background: #fee2e2 !important;
+  border-color: #ef4444 !important;
+  color: #991b1b !important;
+}
+
+.score {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: var(--ifm-color-emphasis-700);
+}
+
+@media (max-width: 768px) {
+  .symbol { font-size: 4.5rem; }
+  .reading { font-size: 1.5rem; }
+  .example { font-size: 1rem; }
+  .quizQuestion { font-size: 3.5rem; padding: 1.5rem; }
+  .quizOptions { grid-template-columns: 1fr; }
+  .langBtn, .modeBtn, .navBtn { font-size: 0.9rem; padding: 0.5rem 1rem; }
+  .flashcard { padding: 2rem 1rem; }
+  .langSwitch { gap: 0.5rem; }
+}
+
+@media (max-width: 480px) {
+  .symbol { font-size: 3.5rem; }
+  .quizQuestion { font-size: 2.5rem; padding: 1rem; }
+  .langBtn { font-size: 0.8rem; padding: 0.4rem 0.8rem; }
+  .modeBtn { font-size: 0.8rem; padding: 0.4rem; }
+  .soundBtn { width: 35px; height: 35px; font-size: 1rem; }
+}
